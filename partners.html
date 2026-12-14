@@ -51,7 +51,7 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:
 .brand:hover{color:#fff}
 nav{display:flex;gap:2px 14px;margin-left:auto;flex-wrap:wrap;font:500 14px/1 var(--font-heading)}
 nav a{color:#E3E6EC;text-decoration:none;padding:10px 0}nav .lang{border:1px solid rgba(255,255,255,.4);border-radius:var(--radius-btn);padding:8px 10px;font-family:'Noto Sans Thai',sans-serif}nav a:hover{color:var(--aai-gold)}
-@media(max-width:900px){nav{width:100%;margin:0 0 6px;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+.mbtn{display:none;margin-left:auto;min-height:44px;padding:0 16px;border-radius:var(--radius-btn);border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 14px var(--font-heading);cursor:pointer}@media(max-width:900px){.mbtn{display:block}nav{display:none;width:100%;flex-direction:column;margin:0 0 12px;gap:0}nav.open{display:flex}nav a{padding:12px 0;border-top:1px solid rgba(255,255,255,.12);font-size:16px}nav .lang{align-self:flex-start;margin-top:8px}}
 </style>
 <style>
 .phero{position:relative;color:#fff;background:var(--aai-navy-dark);overflow:hidden}
@@ -75,13 +75,13 @@ nav a{color:#E3E6EC;text-decoration:none;padding:10px 0}nav .lang{border:1px sol
 @media(max-width:900px){.g3,.kpi{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.g3,.kpi{grid-template-columns:minmax(0,1fr)}.pol{font-size:14px}.pol td:first-child{width:auto}}
 </style>
-<div class="draft">Draft for founding-group review. Partner names, photos and wording to be confirmed before publishing.</div>
 <header><div class="wrap">
   <a class="brand" href="index.html" aria-label="Asian Aviation Institute home">
     <svg width="34" height="34" viewBox="128 28 90 90" aria-hidden="true"><polygon points="138,114 157,114 150,76 131,76" fill="#fff"/><polygon points="167,114 186,114 179,53 160,53" fill="#fff"/><polygon points="196,114 215,114 208,31 189,31" fill="#C99A3A"/></svg>
     <span>Asian Aviation<br>Institute</span>
   </a>
-  <nav aria-label="Main">
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button>
+  <nav id="mainnav" aria-label="Main">
     <a href="index.html#about">About</a><a href="index.html#films">Films</a><a href="index.html#why">Why now</a><a href="index.html#faculties">Faculties</a><a href="index.html#whole-team">Whole team</a><a href="index.html#campus-life">Campus life</a><a href="index.html#ngap">NGAP+</a><a href="index.html#students">Students</a><a href="index.html#partners">Partners</a><a href="index.html#roadmap">Roadmap</a><a href="index.html#people">People</a><a href="index.html#involved">Get involved</a><a href="index.html#contact">Contact</a><a href="th.html" lang="th" class="lang">ไทย</a>
   </nav>
 </div></header>
@@ -125,7 +125,7 @@ nav a{color:#E3E6EC;text-decoration:none;padding:10px 0}nav .lang{border:1px sol
   <p class="lede">Each faculty is run by a specialist operator under the AAI name. Several are still open.</p>
   <table class="ptab">
     <tr><th>Faculty</th><th>Who we're looking for</th><th>Status</th></tr>
-    <tr><td>Flight simulation</td><td>Full flight simulator operators and type-rating training organisations, in a multi-operator centre not tied to one manufacturer.</td><td><span class="st">Seeking partners</span></td></tr><tr><td>Air traffic services (ATC and ATSEP)</td><td>Air navigation service providers and ATC training organisations.</td><td><span class="st ok">Expression of interest signed; further collaboration welcome</span></td></tr><tr><td>Aircraft engineering and MRO</td><td>Approved maintenance training organisations (Part-147 or equivalent) and MRO providers.</td><td><span class="st">Seeking partners</span></td></tr><tr><td>Cabin crew</td><td>Cabin crew training organisations with cabin and door trainers.</td><td><span class="st">Seeking partners</span></td></tr><tr><td>Fire, rescue and emergency response</td><td>Aviation rescue and firefighting and emergency management training.</td><td><span class="st ok">Preferred partner: Site Group Global consortium</span></td></tr><tr><td>Aviation business and support</td><td>Universities and education groups offering recognised management, operations and hospitality programmes.</td><td><span class="st ok">Preferred partners: London Metropolitan University with Next Education Group</span></td></tr><tr><td>Ab initio flight training (possible)</td><td>A flying school operating from U-Tapao, with students housed and taught ground school on campus.</td><td><span class="st">Open to discussion</span></td></tr><tr><td>Space technology and advanced air mobility (future)</td><td>Specialists in space technology, eVTOL and drone operations training.</td><td><span class="st">Open to early discussion</span></td></tr>
+    <tr><td>Flight simulation</td><td>Full flight simulator operators and type-rating training organisations, in a multi-operator centre not tied to one manufacturer.</td><td><span class="st">Seeking partners</span></td></tr><tr><td>Air traffic services (ATC and ATSEP)</td><td>Air navigation service providers and ATC training organisations.</td><td><span class="st ok">Expression of interest signed; further collaboration welcome</span></td></tr><tr><td>Aircraft engineering and MRO</td><td>Approved maintenance training organisations (Part-147 or equivalent) and MRO providers.</td><td><span class="st">Seeking partners</span></td></tr><tr><td>Cabin crew</td><td>Cabin crew training organisations with cabin and door trainers.</td><td><span class="st">Seeking partners</span></td></tr><tr><td>Fire, rescue and emergency response</td><td>Aviation rescue and firefighting and emergency management training.</td><td><span class="st ok">Preferred partner: Dynamic International (lead), supported by Site Group Global and Kiwi Resource Protection</span></td></tr><tr><td>Aviation business and support</td><td>Universities and education groups offering recognised management, operations and hospitality programmes.</td><td><span class="st ok">Preferred partners: London Metropolitan University with Next Education Group</span></td></tr><tr><td>Ab initio flight training (possible)</td><td>A flying school operating from U-Tapao, with students housed and taught ground school on campus.</td><td><span class="st">Open to discussion</span></td></tr><tr><td>Space technology and advanced air mobility (future)</td><td>Specialists in space technology, eVTOL and drone operations training.</td><td><span class="st">Open to early discussion</span></td></tr>
   </table>
   <p class="note" style="margin-top:12px">Preferred partners have signed a non-binding expression of interest. No binding agreements are yet in place.</p>
 </div></section>
@@ -201,5 +201,6 @@ footer p{margin:0 0 6px}
   </div>
   <div class="wrap fine" style="display:block">© 2026 Asian Aviation Institute founding group. All images are artist's concepts only. AAI is at the development stage; faculties, partners and timings are subject to the feasibility study and final agreements.</div>
 </footer>
+<script>{const b=document.querySelector(".mbtn"),n=document.getElementById("mainnav");if(b&&n){b.addEventListener("click",()=>{const o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});n.addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false")}})}}</script>
 </body>
 </html>
