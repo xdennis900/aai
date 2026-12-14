@@ -1,0 +1,30 @@
+# Deploys the aai site to IONOS webspace over SFTP on every push to main.
+# Uses repo secrets: IONOS_HOST, IONOS_USER, IONOS_PASSWORD
+name: Deploy to IONOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you run it manually from the Actions tab
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Upload to IONOS via SFTP
+        uses: wlixcc/SFTP-Deploy-Action@v1.2.5
+        with:
+          server: ${{ secrets.IONOS_HOST }}
+          username: ${{ secrets.IONOS_USER }}
+          password: ${{ secrets.IONOS_PASSWORD }}
+          port: 22
+          local_path: './*'
+          # Folder on the IONOS webspace. Change to e.g. '/aai/' if the
+          # domain in IONOS points to a subfolder rather than the root.
+          remote_path: '/'
+          sftp_only: true
+          # Uploads and overwrites; never deletes files already on the server.
+          delete_remote_files: false
