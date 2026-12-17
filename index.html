@@ -575,7 +575,7 @@ textarea{min-height:110px;resize:vertical}
     <div><button class="btn" type="submit">Prepare my email</button></div>
     <p class="note" id="ferr" role="alert" style="margin:0"></p>
     <div id="out" aria-live="polite">
-      <b>Your message is ready.</b> Send it to <a href="mailto:info@elevateflightleadership.com" id="mail">info@elevateflightleadership.com</a>
+      <b>Your message is ready.</b> Send it to <a href="mailto:info@asianaviationinstitute.com" id="mail">info@asianaviationinstitute.com</a>
       <pre id="msg"></pre>
       <button class="btn sec" type="button" id="copy">Copy message</button>
     </div>
@@ -638,7 +638,7 @@ footer p{margin:0 0 6px}
     <div>
       <h3>Contact</h3>
       <p>Capt Graeme Perry, Founder</p>
-      <p><a href="mailto:info@elevateflightleadership.com">info@elevateflightleadership.com</a></p>
+      <p><a href="mailto:info@asianaviationinstitute.com">info@asianaviationinstitute.com</a></p>
       <p><a href="tel:+66635979555">+66 63 597 9555</a></p>
     </div>
     <div>
@@ -709,7 +709,7 @@ document.getElementById('f').addEventListener('submit',e=>{
  const subj='AAI interest: '+a+(v('forg')?' ('+v('forg')+')':'');
  const body=`Name: ${v('fname')}\nEmail: ${v('femail')}\nOrganisation: ${v('forg')||'-'}\nCountry: ${v('fcountry')||'-'}\nInterested as: ${a}\n\n${v('fmsg')}`;
  document.getElementById('msg').textContent='Subject: '+subj+'\n\n'+body;
- document.getElementById('mail').href='mailto:info@elevateflightleadership.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+ document.getElementById('mail').href='mailto:info@asianaviationinstitute.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
  document.getElementById('out').style.display='block';
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);e.target.textContent='Copied'}catch(x){e.target.textContent='Select the text above to copy'}});
