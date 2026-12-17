@@ -578,10 +578,12 @@ textarea{min-height:110px;resize:vertical}
     <label>Interested as<select id="faud"></select></label>
     <label>Message<textarea id="fmsg" placeholder="What would you like to discuss?"></textarea></label>
     <label class="consent"><input type="checkbox" id="fok" required> I agree that AAI may use these details to reply to my enquiry, in line with Thailand's Personal Data Protection Act and our <a href="privacy.html">privacy notice</a>. They will not be shared or used for anything else.</label>
-    <div><button class="btn" type="submit">Prepare my email</button></div>
+    <div class="hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input id="fweb" tabindex="-1" autocomplete="off"></label></div>
+    <div><button class="btn" type="submit" id="fsend">Send enquiry</button></div>
     <p class="note" id="ferr" role="alert" style="margin:0"></p>
+    <div id="sent" role="status" style="display:none;background:#fff;border:1px solid var(--aai-line);border-left:3px solid var(--aai-gold);border-radius:var(--radius-card);padding:16px"><b>Thank you, your enquiry has been sent.</b> The founding group will reply personally to the email address you gave.</div>
     <div id="out" aria-live="polite">
-      <b>Your message is ready.</b> Send it to <a href="mailto:info@asianaviationinstitute.com" id="mail">info@asianaviationinstitute.com</a>
+      <b>We couldn't send it from the website just now.</b> Please send it from your own email to <a href="mailto:info@asianaviationinstitute.com" id="mail">info@asianaviationinstitute.com</a>
       <pre id="msg"></pre>
       <button class="btn sec" type="button" id="copy">Copy message</button>
     </div>
@@ -706,17 +708,25 @@ pick('operator');
 const hk=location.hash.replace('#involved-','');if(location.hash.startsWith('#involved-')&&aud.some(a=>a[0]===hk)){pick(hk);document.getElementById('involved').scrollIntoView()}
 
 const v=id=>document.getElementById(id).value.trim();
-document.getElementById('f').addEventListener('submit',e=>{
- e.preventDefault();const err=document.getElementById('ferr');
+const ft=Date.now();
+document.getElementById('f').addEventListener('submit',async e=>{
+ e.preventDefault();const err=document.getElementById('ferr'),btn=document.getElementById('fsend');
  if(!v('fname')||!/^\S+@\S+\.\S+$/.test(v('femail'))){err.textContent='Please add your name and a valid email address.';return}
  if(!document.getElementById('fok').checked){err.textContent='Please tick the consent box so we can reply.';return}
  err.textContent='';
  const a=aud.find(x=>x[0]===sel.value)[1];
  const subj='AAI interest: '+a+(v('forg')?' ('+v('forg')+')':'');
  const body=`Name: ${v('fname')}\nEmail: ${v('femail')}\nOrganisation: ${v('forg')||'-'}\nCountry: ${v('fcountry')||'-'}\nInterested as: ${a}\n\n${v('fmsg')}`;
- document.getElementById('msg').textContent='Subject: '+subj+'\n\n'+body;
- document.getElementById('mail').href='mailto:info@asianaviationinstitute.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
- document.getElementById('out').style.display='block';
+ const fallback=()=>{document.getElementById('msg').textContent='Subject: '+subj+'\n\n'+body;
+  document.getElementById('mail').href='mailto:info@asianaviationinstitute.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+  document.getElementById('out').style.display='block'};
+ btn.disabled=true;btn.textContent='Sending…';
+ const fd=new FormData();fd.append('name',v('fname'));fd.append('email',v('femail'));fd.append('org',v('forg'));fd.append('country',v('fcountry'));fd.append('aud',a);fd.append('msg',v('fmsg'));fd.append('consent','1');fd.append('website',v('fweb'));fd.append('t',String(ft));
+ try{const r=await fetch('contact.php',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){document.getElementById('f').querySelectorAll('input,select,textarea,button').forEach(x=>{if(x.id!=='copy')x.disabled=true});document.getElementById('out').style.display='none';document.getElementById('sent').style.display='block';btn.textContent='Sent';if(window.dataLayer)dataLayer.push({event:'aai_enquiry_sent',aai_audience:sel.value});return}
+  if(r.status===400&&j.error){err.textContent=j.error;btn.disabled=false;btn.textContent='Send enquiry';return}
+  throw new Error('send failed')}
+ catch(x){fallback();btn.disabled=false;btn.textContent='Send enquiry'}
 });
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);e.target.textContent='Copied'}catch(x){e.target.textContent='Select the text above to copy'}});
 
